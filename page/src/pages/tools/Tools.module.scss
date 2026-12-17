@@ -1,0 +1,118 @@
+.page {
+    position: relative;
+    width: min(100% - 2rem, 62rem);
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+    color: #f4edf2;
+}
+
+.intro {
+    margin-bottom: 2rem;
+
+    h1 {
+        font-family: var(--heading-font-family);
+        font-size: clamp(2.75rem, 7vw, 4.75rem);
+        line-height: 1;
+        margin: .35rem 0 .75rem;
+    }
+}
+
+.eyebrow, .cardMeta {
+    color: #e2b4ce;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.card {
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 1.6rem);
+    border: 1px solid #55424e;
+    border-radius: 1rem;
+    background: #1d171d;
+
+    h2 {
+        font-family: var(--heading-font-family);
+        margin: .65rem 0 .35rem;
+        font-size: 1.4rem;
+    }
+}
+
+.page p {
+    margin: 0;
+    line-height: 1.55;
+}
+
+.intro > p:last-child, .card > p, .form p {
+    color: #c9bac5;
+}
+
+.cardMeta {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.form {
+    display: grid;
+    gap: .55rem;
+    margin-top: 1.4rem;
+
+    label { font-weight: 650; }
+    p { font-size: .9rem; }
+    p:empty { display: none; }
+    p.error { color: #ffb5bd; }
+
+    input, button {
+        box-sizing: border-box;
+        min-height: 44px;
+        border: 1px solid #806778;
+        border-radius: .5rem;
+        padding: .55rem .8rem;
+        font: inherit;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        background: #130f13;
+        color: inherit;
+        &::placeholder { color: #ab97a6; }
+        &[aria-invalid='true'] { border-color: #ffb5bd; }
+    }
+
+    button { cursor: pointer; font-weight: 650; }
+    :focus-visible { outline: 2px solid #ffd0ec; outline-offset: 3px; }
+}
+
+.primary {
+    margin-top: .25rem;
+    color: #241422;
+    background: #e2b4ce;
+    &:hover { background: #f2c9e0; }
+}
+
+.copy {
+    color: inherit;
+    background: #2b202a;
+    &:hover { background: #3b2c39; }
+}
+
+.result:not(:empty) {
+    display: grid;
+    gap: .2rem;
+    margin-top: .35rem;
+    padding: .7rem .9rem;
+    border-radius: .5rem;
+    background: #130f13;
+
+    code { font-size: 1.5rem; letter-spacing: .12em; }
+}

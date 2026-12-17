@@ -42,35 +42,36 @@ const ListSocial = [
 
 const List = [
     {
-        image: Bard4Free,
-        name: "Bard4Free",
-        type: "Web Application",
-        description: "A proxy chatbot for Bard(Gemini) - Access Google's AI assistant for free",
-        tech: [
-            "JavaScript",
-            "Node.js"
-        ],
-        buttons: [
-            {
-                name: "GitHub",
-                url: "https://github.com/AmayaKuro/Bard4Free"
-            }
-        ]
-    },
-    {
         image: MyAnamel,
         name: "MyAnamel",
-        type: "Web Application",
-        description: "An Anime distributor - Your gateway to anime content",
+        type: "Personal Project",
+        description: "A full-stack media app with a Next.js frontend and an Express API backed by MongoDB. It supports follows, view tracking, and recommendations.",
         tech: [
-            "JavaScript",
-            "Node.js",
-            "React"
+            "TypeScript",
+            "Express",
+            "MongoDB",
+            "Next.js"
         ],
         buttons: [
             {
                 name: "GitHub",
                 url: "https://github.com/AmayaKuro/MyAnamel"
+            }
+        ]
+    },
+    {
+        image: Bard4Free,
+        name: "Bard4Free",
+        type: "Personal Project",
+        description: "An earlier chatbot experiment with a Next.js frontend and a Django backend.",
+        tech: [
+            "Next.js",
+            "Django"
+        ],
+        buttons: [
+            {
+                name: "GitHub",
+                url: "https://github.com/AmayaKuro/Bard4Free"
             }
         ]
     }
@@ -86,21 +87,21 @@ const skills: {
         {
             name: "TypeScript",
             icon: tsIcon,
-            description: "Gone...",
+            description: "Used in my web projects and this portfolio.",
             color: "blue",
             textColor: "#007acc"
         },
         {
             name: "JavaScript",
             icon: jsIcon,
-            description: "Nah, TypeScript's just better (intense ctrl+space spam)",
+            description: "Web application development.",
             color: "yellow",
             textColor: "#f7df1e"
         },
         {
             name: "Node.js",
             icon: nodeJSIcon,
-            description: "Could but idk, Fullstack are fine",
+            description: "Express APIs and full-stack web projects.",
             color: "green",
             textColor: "#3c873a"
         },
@@ -108,35 +109,35 @@ const skills: {
         {
             name: "C#",
             icon: csIcon,
-            description: "wow, M$ kicking ass...",
+            description: ".NET services, device telemetry, and background jobs.",
             color: "purple",
             textColor: "#a179dc"
         },
         {
             name: "Python",
             icon: pyIcon,
-            description: "Well that was easy",
+            description: "Personal projects and web development practice.",
             color: "cyan",
             textColor: "#306998"
         },
         {
             name: "Go",
             icon: goIcon,
-            description: "I'm Going (🥁)",
+            description: "Learning through personal practice.",
             color: "cyan",
             textColor: "#00add8"
         },
         {
             name: "React",
             icon: reactIcon,
-            description: "Society forced me (；′⌒`)",
+            description: "Web interfaces, including this portfolio.",
             color: "indigo",
             textColor: "#61dafb"
         },
         {
             name: "Java",
             icon: java,
-            description: "Does Servlet count as Java?",
+            description: "Coursework and programming practice.",
             color: "orange",
             textColor: "#ed8b00"
         }
@@ -152,10 +153,10 @@ export default function PageHome() {
                 />
                 <div className={cls.Info}>
                     <Heading className={cls.Hello} size="6">
-                        Hi there 👋 I'm Amaya Kuro
+                        Hi, I'm Amaya Kuro
                     </Heading>
                     <Text size="2" color="gray">
-                        Welcome ( ͡° ͜ʖ ͡°)
+                        Backend engineer working with .NET, messaging, and data workflows
                     </Text>
                 </div>
             </Element>
@@ -169,18 +170,18 @@ export default function PageHome() {
                             about me
                         </Heading>
                         <Text size="1" color="gray">
-                            Into the Dark Night
+                            Work and projects
                         </Text>
                     </div>
                 </div>
                 <div className={cls.BodyAbout}>
                     <div className={cls.Content}>
                         <Text size="2" color="gray">
-                            My name is Amaya Kuro. I'm a passionate developer who loves creating fun <Text size="2" color="gray" style={{ textDecoration: 'line-through' }}>and useful</Text> applications to tinkering with technology.
+                            At Amazing Tech, I built .NET services for sensor ingestion and device management with MQTT and RabbitMQ. I also implemented webhooks to notify downstream systems when farm settings changed.
                         </Text>
                         <br /><br />
                         <Text size="2" color="gray">
-                            Feel free to reach out if you want to collaborate on something exciting or just chat about the latest tech trends! (invited me to a fes plz 🥺👉👈).
+                            For my FPT University capstone, I built quality assessment workflows and background PDF extraction for the Systematic Review Support System (SRSS). I also automated Docker builds and Kubernetes deployments with GitHub Actions. <Link href="https://github.com/AmayaKuro/SystematicReviewSupportSystem.Web">View the SRSS frontend source.</Link>
                         </Text>
                     </div>
                 </div>
@@ -195,7 +196,7 @@ export default function PageHome() {
                             my skills
                         </Heading>
                         <Text size="1" color="gray">
-                            more like, Skill Issue ¯\_(ツ)_/¯
+                            Tools used in work, coursework, and personal projects
                         </Text>
                     </div>
                 </div>
@@ -237,7 +238,7 @@ export default function PageHome() {
                             my projects
                         </Heading>
                         <Text size="1" color="gray">
-                            ( ͠° ͟ʖ ͡°)
+                            Selected personal projects
                         </Text>
                     </div>
                 </div>
@@ -287,7 +288,7 @@ export default function PageHome() {
                             contact
                         </Heading>
                         <Text size="1" color="gray">
-                            calls will not be guaranteed picked up lol...
+                            Email is the best way to reach me
                         </Text>
                     </div>
                 </div>
