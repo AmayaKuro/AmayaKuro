@@ -1,15 +1,66 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { ArrowRightIcon, DashboardIcon, DownloadIcon, LockClosedIcon } from '@radix-ui/react-icons';
 import { totp } from './totp';
 import styles from './Tools.module.scss';
 
 function YoutubeDownloader() {
+    const [error, setError] = useState('');
+    const [busy, setBusy] = useState(false);
+    const pending = useRef<AbortController | null>(null);
+    useEffect(() => () => pending.current?.abort(), []);
+
+    async function download(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (pending.current) return;
+        const url = new URL(String(new FormData(event.currentTarget).get('url')));
+        const id = url.host === 'youtu.be' ? url.pathname.slice(1)
+            : ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.host) && url.pathname === '/watch'
+                ? url.searchParams.get('v') : null;
+        if (url.protocol !== 'https:' || !id || !/^[\w-]{11}$/.test(id)) {
+            setError('Enter a YouTube watch link or a youtu.be link.');
+            return;
+        }
+        const controller = new AbortController();
+        pending.current = controller;
+        setBusy(true);
+        setError('');
+        try {
+            const response = await fetch(`${import.meta.env.VITE_TOOLS_API_URL ?? 'https://tools-api.amayakuro.com'}/download`, {
+                method: 'POST',
+                body: new URLSearchParams({ url: `https://www.youtube.com/watch?v=${id}` }),
+                signal: controller.signal,
+                redirect: 'error',
+            });
+            if (!response.ok) {
+                setError(response.status === 422 ? 'Video unavailable or over the download limits.' :
+                    `Download failed (${response.status}). Check the video link or try again later.`);
+                return;
+            }
+            const file = await response.blob();
+            if (!file.size || file.type !== 'video/mp4') {
+                setError('The service did not return an MP4. Please try again.');
+                return;
+            }
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(file);
+            link.download = `${id}.mp4`;
+            link.click();
+            window.setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+        } catch {
+            if (!controller.signal.aborted) setError('Could not reach the download service. Please try again.');
+        } finally {
+            pending.current = null;
+            setBusy(false);
+        }
+    }
+
     return (
-        <form className={styles.form} action={`${import.meta.env.VITE_TOOLS_API_URL ?? 'https://tools-api.amayakuro.com'}/download`} method="post">
+        <form className={styles.form} onSubmit={download}>
             <label htmlFor="youtube-url">YouTube URL</label>
             <p id="youtube-hint">Paste a video link. Playlists and live streams aren’t supported.</p>
-            <input id="youtube-url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" aria-describedby="youtube-hint" autoCapitalize="none" spellCheck={false} required />
-            <button className={styles.primary} type="submit">Download MP4</button>
+            <input id="youtube-url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" aria-describedby="youtube-hint youtube-error" autoCapitalize="none" spellCheck={false} required readOnly={busy} onChange={() => setError('')} />
+            <button className={styles.primary} type="submit" disabled={busy}>{busy ? 'Preparing MP4…' : 'Download MP4'}</button>
+            <p className={styles.error} id="youtube-error" role="alert">{error}</p>
         </form>
     );
 }
@@ -77,10 +128,27 @@ const tools = [
 ];
 
 export default function Tools() {
-    const path = window.location.pathname.replace(/\/$/, '');
+    const [pathname, setPath] = useState(window.location.pathname);
+    const path = pathname.replace(/\/$/, '');
     const active = tools.find(({ id }) => path === `/tools/${id}`);
     const isIndex = path === '/tools';
     const title = active?.title ?? (isIndex ? 'Tools' : 'Tool not found');
+
+    useEffect(() => {
+        const sync = () => setPath(window.location.pathname);
+        window.addEventListener('popstate', sync);
+        return () => window.removeEventListener('popstate', sync);
+    }, []);
+
+    function navigate(event: MouseEvent<HTMLAnchorElement>) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const next = event.currentTarget.pathname;
+        if (next === path) return;
+        window.history.pushState(null, '', next);
+        setPath(next);
+        window.scrollTo(0, 0);
+    }
 
     useEffect(() => {
         document.title = `${title} | Amaya Kuro`;
@@ -89,16 +157,16 @@ export default function Tools() {
     return (
         <main className={styles.page}>
             <nav aria-label="Tools" className={styles.nav}>
-                <a href="/tools" aria-current={isIndex ? 'page' : undefined}>
+                <a href="/tools" onClick={navigate} aria-current={isIndex ? 'page' : undefined}>
                     <DashboardIcon aria-hidden="true" />All tools
                 </a>
                 {tools.map(({ id, title, Icon }) => (
-                    <a key={id} href={`/tools/${id}`} aria-current={active?.id === id ? 'page' : undefined}>
+                    <a key={id} href={`/tools/${id}`} onClick={navigate} aria-current={active?.id === id ? 'page' : undefined}>
                         <Icon aria-hidden="true" />{title}
                     </a>
                 ))}
             </nav>
-            <div className={active ? styles.detail : undefined}>
+            <div key={path} className={active ? `${styles.content} ${styles.detail}` : styles.content}>
                 <div className={styles.intro}>
                     <p className={styles.eyebrow}>{active?.category ?? 'Utility collection'}</p>
                     <h1 className="PrettyTitle">{title}</h1>
@@ -109,7 +177,7 @@ export default function Tools() {
                 ) : (
                     <div className={styles.grid}>
                         {tools.map(({ id, title, category, description, Icon }) => (
-                            <a className={styles.card} href={`/tools/${id}`} key={id}>
+                            <a className={styles.card} href={`/tools/${id}`} key={id} onClick={navigate}>
                                 <div className={styles.cardMeta}>
                                     <Icon aria-hidden="true" />{category}<ArrowRightIcon aria-hidden="true" />
                                 </div>

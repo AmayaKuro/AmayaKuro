@@ -9,6 +9,14 @@ from flask import Flask, abort, request, send_file
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 4096
+SITE_ORIGIN = 'https://amayakuro.com'
+
+
+@app.after_request
+def allow_site_download(response):
+    if request.path == '/download':
+        response.headers['Access-Control-Allow-Origin'] = SITE_ORIGIN
+    return response
 
 
 def video_id(url):
@@ -34,7 +42,7 @@ def health():
 
 @app.post('/download')
 def download():
-    if request.headers.get('Origin') != 'https://amayakuro.com':
+    if request.headers.get('Origin') != SITE_ORIGIN:
         abort(403)
     identifier = video_id(request.form.get('url', ''))
     if identifier is None:
