@@ -2,8 +2,57 @@
     position: relative;
     width: min(100% - 2rem, 62rem);
     margin-inline: auto;
-    padding-block: clamp(2.5rem, 7vw, 5rem);
+    padding-block: calc(40px + 2.6rem) clamp(3rem, 8vw, 6rem);
     color: #f4edf2;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+        &:focus-visible { outline: 2px solid #ffd0ec; outline-offset: 3px; }
+    }
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #493a45;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-height: 44px;
+        padding-inline: .9rem;
+        border-radius: .6rem;
+        font-size: .925rem;
+        font-weight: 600;
+        color: #c9bac5;
+
+        &:hover { background: #30242e; color: white; }
+        &[aria-current] { background: #e2b4ce; color: #241422; }
+    }
+
+    @media (max-width: 38rem) {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        a {
+            flex-direction: column;
+            justify-content: flex-start;
+            text-align: center;
+            padding: .65rem .15rem;
+            font-size: .8rem;
+            line-height: 1.25;
+        }
+    }
+}
+
+.detail {
+    max-width: 39rem;
+    margin-inline: auto;
+    .intro h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; }
 }
 
 .intro {
@@ -29,7 +78,11 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
     gap: 1rem;
-    align-items: start;
+
+    a:hover {
+        border-color: #e2b4ce;
+        background: #271e26;
+    }
 }
 
 .card {
@@ -59,12 +112,12 @@
     display: flex;
     align-items: center;
     gap: .45rem;
+    svg:last-child { margin-left: auto; width: 1.25rem; height: 1.25rem; }
 }
 
 .form {
     display: grid;
     gap: .55rem;
-    margin-top: 1.4rem;
 
     label { font-weight: 650; }
     p { font-size: .9rem; }

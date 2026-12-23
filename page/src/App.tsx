@@ -5,7 +5,7 @@ import PageHome from "./pages/Home";
 import Tools from "./pages/tools/Tools";
 
 function App() {
-    const isToolsPage = /^\/tools\/?$/.test(window.location.pathname);
+    const isToolsPage = /^\/tools(?:\/|$)/.test(window.location.pathname);
 
     return (
         <div className={cls.Layout}>

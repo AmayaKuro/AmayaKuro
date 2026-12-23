@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { DownloadIcon, LockClosedIcon } from '@radix-ui/react-icons';
+import { ArrowRightIcon, DashboardIcon, DownloadIcon, LockClosedIcon } from '@radix-ui/react-icons';
 import { totp } from './totp';
 import styles from './Tools.module.scss';
 
@@ -77,22 +77,48 @@ const tools = [
 ];
 
 export default function Tools() {
+    const path = window.location.pathname.replace(/\/$/, '');
+    const active = tools.find(({ id }) => path === `/tools/${id}`);
+    const isIndex = path === '/tools';
+    const title = active?.title ?? (isIndex ? 'Tools' : 'Tool not found');
+
+    useEffect(() => {
+        document.title = `${title} | Amaya Kuro`;
+    }, [title]);
+
     return (
         <main className={styles.page}>
-            <div className={styles.intro}>
-                <p className={styles.eyebrow}>Utility collection</p>
-                <h1 className="PrettyTitle">Tools</h1>
-                <p>Download a video or generate a one-time code.</p>
-            </div>
-            <div className={styles.grid}>
-                {tools.map(({ id, title, category, description, Icon, Tool }) => (
-                    <section className={styles.card} key={id} aria-labelledby={id}>
-                        <div className={styles.cardMeta}><Icon aria-hidden="true" />{category}</div>
-                        <h2 id={id}>{title}</h2>
-                        <p>{description}</p>
-                        <Tool />
-                    </section>
+            <nav aria-label="Tools" className={styles.nav}>
+                <a href="/tools" aria-current={isIndex ? 'page' : undefined}>
+                    <DashboardIcon aria-hidden="true" />All tools
+                </a>
+                {tools.map(({ id, title, Icon }) => (
+                    <a key={id} href={`/tools/${id}`} aria-current={active?.id === id ? 'page' : undefined}>
+                        <Icon aria-hidden="true" />{title}
+                    </a>
                 ))}
+            </nav>
+            <div className={active ? styles.detail : undefined}>
+                <div className={styles.intro}>
+                    <p className={styles.eyebrow}>{active?.category ?? 'Utility collection'}</p>
+                    <h1 className="PrettyTitle">{title}</h1>
+                    <p>{active?.description ?? (isIndex ? 'Choose a tool to get started.' : 'Try one of the tools below.')}</p>
+                </div>
+                {active ? (
+                    <div className={styles.card}><active.Tool /></div>
+                ) : (
+                    <div className={styles.grid}>
+                        {tools.map(({ id, title, category, description, Icon }) => (
+                            <a className={styles.card} href={`/tools/${id}`} key={id}>
+                                <div className={styles.cardMeta}>
+                                    <Icon aria-hidden="true" />{category}<ArrowRightIcon aria-hidden="true" />
+                                </div>
+                                <h2>{title}</h2>
+                                <p>{description}</p>
+                            </a>
+                        ))}
+                    </div>
+                )}
             </div>
         </main>
     );
